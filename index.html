@@ -226,6 +226,24 @@
     <footer id="contact">
         <h2>Get in Touch</h2>
         <p>Email: <a href="mailto:alex@my.campus.edu">alex@my.campus.edu</a></p>
+        <form id="contactForm" novalidate>
+  <h3>Send Me a Message</h3>
+
+  <label for="name">Your Name:</label>
+  <input type="text" id="name" required>
+  <p id="nameError" class="error" aria-live="polite"></p>
+
+  <label for="email">Your Email:</label>
+  <input type="email" id="email" required>
+  <p id="emailError" class="error" aria-live="polite"></p>
+
+  <label for="message">Your Message:</label>
+  <textarea id="message" required></textarea>
+  <p id="messageError" class="error" aria-live="polite"></p>
+
+  <button type="submit">Send Message</button>
+  <p id="formSuccess" aria-live="polite"></p>
+</form>
         <p>&copy; 2026 Campuswire. Built with semantic HTML &amp; Responsive CSS.</p>
     </footer>
 
