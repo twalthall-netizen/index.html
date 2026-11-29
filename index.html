@@ -218,6 +218,11 @@
                 <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia (opens in a new tab)</a> 
                 for endless learning.
             </p>
+            <div>
+  <label for="nameInput">Enter your name:</label>
+  <input type="text" id="nameInput" placeholder="Type your name">
+  <p id="welcomeMessage">Your message will appear here.</p>
+</div>
         </section>
 
     </main>
@@ -249,6 +254,28 @@
 
 </div>
 <script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  const button = document.querySelector('button');
+
+  if (button) {
+    button.addEventListener('click', function() {
+      button.textContent = 'You clicked the button! Great job!';
+    });
+  }
+
+  // PASTE THE NEW INPUT CODE HERE
+
+  const nameInput = document.getElementById('nameInput');
+
+  nameInput.addEventListener('input', function() {
+    nameInput.style.backgroundColor = '#ffff99';
+    document.getElementById('welcomeMessage').textContent =
+      'Hello, ' + nameInput.value + '!';
+  });
+
+});
+</script>
 document.addEventListener('DOMContentLoaded', function() {
 
   const button = document.querySelector('button');
