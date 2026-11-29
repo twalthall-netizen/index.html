@@ -248,6 +248,18 @@
     </footer>
 
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
 
+  const button = document.querySelector('button');
+
+  if (button) {
+    button.addEventListener('click', function() {
+      button.textContent = 'You clicked the button! Great job!';
+    });
+  }
+
+});
+</script>
 </body>
 </html>
