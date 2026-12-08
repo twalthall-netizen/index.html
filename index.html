@@ -288,5 +288,123 @@ document.addEventListener('DOMContentLoaded', function() {
 
 });
 </script>
+<!-- Accessible Contact Form -->
+<section class="container">
+    <h2>Contact Me</h2>
+    <p>Please complete the form below.</p>
+
+    <form id="contactForm" novalidate>
+
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" required>
+        <span id="nameError" class="error"></span>
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" required>
+        <span id="emailError" class="error"></span>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" required>
+        <span id="phoneError" class="error"></span>
+
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" required>
+        <span id="subjectError" class="error"></span>
+
+        <label for="message">Message:</label>
+        <textarea id="message" required></textarea>
+        <span id="messageError" class="error"></span>
+
+        <button type="submit">Submit Form</button>
+
+        <p id="formMessage" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2>Bonus: Random Advice</h2>
+    <button type="button" id="adviceButton">Get Advice</button>
+    <p id="adviceResult" aria-live="polite"></p>
+</section>
+    
+<script>
+// Contact form JavaScript validation
+const contactForm = document.querySelector("#contactForm");
+
+function validateField(field) {
+    const errorElement = document.querySelector("#" + field.id + "Error");
+    let error = "";
+
+    if (field.value.trim() === "") {
+        error = "This field is required.";
+    } else if (field.type === "email") {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(field.value.trim())) {
+            error = "Please enter a valid email address.";
+        }
+    }
+
+    errorElement.textContent = error;
+
+    if (error) {
+        field.setAttribute("aria-invalid", "true");
+    } else {
+        field.removeAttribute("aria-invalid");
+    }
+
+    return error === "";
+}
+
+const fields = contactForm.querySelectorAll("input, textarea");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let valid = true;
+
+    fields.forEach(function(field) {
+        if (!validateField(field)) {
+            valid = false;
+        }
+    });
+
+    const formMessage = document.querySelector("#formMessage");
+
+    if (valid) {
+        formMessage.textContent = "Success! Your form passed validation.";
+        contactForm.reset();
+    } else {
+        formMessage.textContent = "Please correct the errors above.";
+    }
+});
+
+fields.forEach(function(field) {
+    field.addEventListener("input", function() {
+        validateField(field);
+    });
+});
+
+// Bonus: Fetch random advice from a public API
+document.querySelector("#adviceButton").addEventListener("click", function() {
+    const result = document.querySelector("#adviceResult");
+
+    result.textContent = "Loading...";
+
+    fetch("https://api.adviceslip.com/advice")
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error("API request failed");
+            }
+            return response.json();
+        })
+        .then(function(data) {
+            result.textContent = data.slip.advice;
+        })
+        .catch(function(error) {
+            result.textContent = "Sorry, advice could not be loaded.";
+            console.error(error);
+        });
+});
+</script>
+    
 </body>
 </html>
