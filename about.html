@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About My Portfolio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #222;
+            line-height: 1.6;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        nav {
+            text-align: center;
+            padding: 15px;
+            background: #2c3e50;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        a:focus, button:focus {
+            outline: 3px solid #9b59b6;
+            outline-offset: 3px;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav aria-label="Main navigation">
+    <a href="index.html">Contact Page</a>
+    <a href="about.html" aria-current="page">About Page</a>
+</nav>
+
+<main class="container">
+    <h1>About My Portfolio</h1>
+
+    <p>
+        Welcome to my personal portfolio. This website
+        represents my learning journey in web development
+        and the skills I have developed throughout my course.
+    </p>
+
+    <h2>My Learning Journey</h2>
+
+    <p>
+        During this course, I have learned how to create
+        HTML pages, apply CSS styling, and use JavaScript
+        to make websites interactive.
+    </p>
+
+    <h2>Skills I Have Developed</h2>
+
+    <ul>
+        <li>Creating organized HTML documents</li>
+        <li>Using CSS to style responsive web pages</li>
+        <li>Improving website accessibility</li>
+        <li>Using JavaScript for interactive features</li>
+        <li>Testing websites with accessibility tools</li>
+        <li>Publishing websites using GitHub Pages</li>
+    </ul>
+
+    <h2>My Goals</h2>
+
+    <p>
+        My goal is to continue improving my web development
+        skills and create websites that are attractive,
+        accessible, easy to navigate, and useful to visitors.
+    </p>
+
+    <h2>Interactive Feature</h2>
+
+    <p id="learningMessage">
+        Click the button to learn more about my progress.
+    </p>
+
+    <button id="learnButton" type="button">
+        Show My Progress
+    </button>
+</main>
+
+<script>
+    const learnButton = document.querySelector("#learnButton");
+
+    learnButton.addEventListener("click", function() {
+        document.querySelector("#learningMessage").textContent =
+            "I am building my skills in HTML, CSS, JavaScript, and web accessibility!";
+    });
+</script>
+
+</body>
+</html>
